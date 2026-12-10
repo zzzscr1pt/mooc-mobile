@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg"><symbol id="guo_scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M6 12h12"/></symbol>
+<symbol id="guo_bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 17h16c-3-3-2-5-3-9a5 5 0 0 0-10 0c-1 4 0 6-3 9zm5 3q3 3 6 0"/></symbol>
+<symbol id="guo_back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m15 3-9 9 9 9"/></symbol>
+<symbol id="guo_share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 6H5v14h14v-9M13 3l6 4-6 4M10 14V9q0-2 7-2"/></symbol>
+<symbol id="guo_filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+<symbol id="guo_menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="guo_home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m2 10 10-8 10 8-2 1v10H5V11z" fill="currentColor" stroke="none"/><path d="M12 13v4" stroke="white"/></symbol>
+<symbol id="guo_learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="guo_me" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0"/></symbol>
+<symbol id="guo_down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="guo_clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol></svg>

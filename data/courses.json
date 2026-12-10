@@ -1,0 +1,143 @@
+[
+  {
+    "id": 1,
+    "title": "大学计算机",
+    "school": "北京理工大学",
+    "cover": "course-ai.webp",
+    "category": "计算机基础与应用",
+    "week": 11,
+    "learners": 9155,
+    "summary": "本课程围绕计算机系统、信息表示、算法与人工智能展开，帮助学习者建立计算思维，理解数字技术在实际生活中的应用。",
+    "chapters": [
+      "基于计算机的问题求解",
+      "计算机信息数字化基础",
+      "计算机的工作原理与硬件体系结构",
+      "计算机软件平台",
+      "计算机网络平台",
+      "关于计算",
+      "算法与程序设计",
+      "人工智能基础",
+      "机器学习"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "数字图像处理",
+    "school": "武汉大学",
+    "cover": "course-imaging.webp",
+    "category": "计算机基础与应用",
+    "week": 13,
+    "learners": 1161,
+    "summary": "从像素、采样和颜色空间出发，了解数字图像增强、分析与处理的基本方法。",
+    "chapters": [
+      "数字图像基础",
+      "图像增强",
+      "图像分析"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "网络管理与应用",
+    "school": "福建师范大学",
+    "cover": "course-network.webp",
+    "category": "计算机基础与应用",
+    "week": 6,
+    "learners": 103,
+    "summary": "认识网络设备和常用协议，了解局域网的配置与日常管理。",
+    "chapters": [
+      "网络基础",
+      "网络配置",
+      "网络管理"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "计算机导论",
+    "school": "上海工程技术大学",
+    "cover": "course-intro.webp",
+    "category": "计算机基础与应用",
+    "week": 6,
+    "learners": 110,
+    "summary": "从软硬件和网络的组成入手，建立对计算机系统的整体认识。",
+    "chapters": [
+      "系统组成",
+      "软件应用",
+      "网络基础"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "大学计算机实验",
+    "school": "山东大学",
+    "cover": "course-campus.webp",
+    "category": "计算机基础与应用",
+    "week": 6,
+    "learners": 55,
+    "summary": "通过基础实验认识数据、程序和系统，练习将问题拆分为具体步骤。",
+    "chapters": [
+      "信息检索",
+      "数据处理",
+      "程序实验"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "计算机科学导论",
+    "school": "桂林电子科技大学",
+    "cover": "course-robot.webp",
+    "category": "计算机基础与应用",
+    "week": 14,
+    "learners": 938,
+    "summary": "了解计算机科学中的数据、算法及人机交互等主题。",
+    "chapters": [
+      "数据与算法",
+      "计算系统",
+      "人机交互"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "C语言程序设计(上)",
+    "school": "北京理工大学",
+    "cover": "course-intro.webp",
+    "category": "程序设计与开发",
+    "week": 9,
+    "learners": 1371,
+    "summary": "从表达式和控制结构入手，学习用 C 语言组织简单程序。",
+    "chapters": [
+      "程序结构",
+      "条件与循环",
+      "函数"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "软件工程基础",
+    "school": "示例课程组",
+    "cover": "course-campus.webp",
+    "category": "软件工程",
+    "week": 4,
+    "learners": 82,
+    "summary": "学习需求分析、软件设计和测试的基本流程。",
+    "chapters": [
+      "需求分析",
+      "软件设计",
+      "软件测试"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "计算机网络",
+    "school": "示例课程组",
+    "cover": "course-network.webp",
+    "category": "网络技术",
+    "week": 7,
+    "learners": 126,
+    "summary": "理解网络分层、路由和网页请求的数据传递过程。",
+    "chapters": [
+      "网络分层",
+      "网络寻址",
+      "应用协议"
+    ]
+  }
+]
