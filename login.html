@@ -8,12 +8,11 @@
 <main class="guo_auth">
   <img class="guo_auth_logo" src="images/mascot.webp" alt="">
   <h2>登录学习账号</h2>
-<p class="guo_local_note">课程作业 · 本地演示账号</p>
-  <button id="guo_demo_login" class="guo_solid" type="button">体验账号一键登录</button>
-  <details class="guo_other_login"><summary>其他演示号码登录</summary>
+  <button id="guo_demo_login" class="guo_solid" type="button">本机账号一键登录</button>
+  <details class="guo_other_login"><summary>其他号码登录</summary>
     <form id="guo_login_form">
-      <label>演示号码<input id="guo_number" inputmode="numeric" pattern="000[0-9]{8}" maxlength="11" placeholder="000 开头的 11 位演示号码" required></label>
-      <label>演示密码<input id="guo_password" type="password" minlength="6" maxlength="32" autocomplete="off" required></label>
+      <label>号码<input id="guo_number" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" placeholder="请输入 11 位号码" required></label>
+      <label>密码<input id="guo_password" type="password" minlength="6" maxlength="32" autocomplete="off" required></label>
       <button class="guo_solid">登录</button>
     </form>
   </details>

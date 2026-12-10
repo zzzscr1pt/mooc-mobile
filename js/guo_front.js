@@ -41,7 +41,7 @@ function guoAccountsPage() {
       if (!guoNumber.reportValidity()) return;
       const guoRandom = crypto.getRandomValues(new Uint32Array(1))[0];
       guoChallenge = { number: guoNumber.value, code: String(100000 + guoRandom % 900000) };
-      guoById("code_hint").textContent = "本地演示码 " + guoChallenge.code;
+      guoById("code_hint").textContent = "本页验证码 " + guoChallenge.code;
     };
   } else {
     guoById("register_link").href += location.search;
@@ -57,20 +57,20 @@ function guoAccountsPage() {
     try {
       if (guoRegister) {
         if (!guoChallenge || guoChallenge.number !== guoId || guoChallenge.code !== guoById("code").value) {
-          guoStatus.textContent = "请获取并填写当前演示号码的验证码。";
+          guoStatus.textContent = "请获取并填写当前号码的验证码。";
           return;
         }
         const guoSalt = Array.from(crypto.getRandomValues(new Uint8Array(16)));
         const guoHash = await guoPasswordHash(guoPassword.value, guoSalt);
         if (localStorage.getItem(guoKey)) {
-          guoStatus.textContent = "这个演示号码已经注册，请登录。";
+          guoStatus.textContent = "这个号码已经注册，请登录。";
           return;
         }
         localStorage.setItem(guoKey, JSON.stringify({ salt: guoSalt, hash: guoHash }));
       } else {
         const guoStored = JSON.parse(localStorage.getItem(guoKey));
         if (!guoStored || await guoPasswordHash(guoPassword.value, guoStored.salt) !== guoStored.hash) {
-          guoStatus.textContent = "演示号码或密码有误。";
+          guoStatus.textContent = "号码或密码有误。";
           return;
         }
       }
@@ -105,7 +105,7 @@ function guoEnableEnrollment(guoId) {
 function guoProfile() {
   const guoUser = guoAccount();
   if (!guoUser) return;
-  guoById("my_name").textContent = guoUser === "guest" ? "体验学员" : "学员 " + guoUser.slice(-4);
+  guoById("my_name").textContent = guoUser === "guest" ? "Gjr1125" : "学员 " + guoUser.slice(-4);
   guoById("my_login").hidden = true;
   guoById("logout").hidden = false;
   guoById("logout").onclick = () => {

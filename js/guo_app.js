@@ -12,25 +12,6 @@ function guoMake(guoTag, guoClass, guoText) {
   return guoElement;
 }
 
-function guoMessage(guoTitle, guoText) {
-  guoById("dialog_title").textContent = guoTitle;
-  guoById("dialog_body").textContent = guoText;
-  guoById("dialog").showModal();
-}
-
-function guoStageNotice(guoTitle) {
-  const guoNotes = {
-    "视频介绍": "当前展示课程封面与图文介绍，本阶段未配置介绍视频。",
-    "Hi, 小慕": "这是学习助手入口，大模型接口在后续阶段接入。"
-  };
-  guoMessage(guoTitle, guoNotes[guoTitle] || "已保留截图中的入口，此扩展服务尚未接入。");
-}
-
-document.addEventListener("click", (guoEvent) => {
-  const guoAction = guoEvent.target.closest("[data-planned]");
-  if (guoAction) guoStageNotice(guoAction.dataset.planned);
-});
-
 function guoCourseRow(guoCourse) {
   const guoLink = guoMake("a", "row");
   guoLink.href = "detail.html?id=" + guoCourse.id;
@@ -56,15 +37,11 @@ function guoHome(guoCourses) {
   for (const guoName of guoChannels) {
     const guoButton = guoMake("button", "", guoName);
     if (guoName === (guoIsComputing ? "计算机" : "推荐")) guoButton.setAttribute("aria-current", "true");
-    guoButton.onclick = () => {
-      if (guoName === "计算机") location.href = "list.html";
-      else if (guoName !== "推荐") guoStageNotice(guoName);
-    };
     guoChannelBar.append(guoButton);
   }
   const guoMenu = guoMake("button", "", "≡");
-  guoMenu.setAttribute("aria-label", guoIsComputing ? "返回推荐频道" : "打开计算机频道");
-  guoMenu.onclick = () => { location.hash = guoIsComputing ? "recommend" : "computing"; };
+  guoMenu.setAttribute("aria-label", guoIsComputing ? "返回推荐频道" : "频道菜单");
+  if (guoIsComputing) guoMenu.onclick = () => { location.hash = "recommend"; };
   guoChannelBar.append(guoMenu);
   const guoBanner = guoById("banner");
   const guoTitle = guoBanner.querySelector("h1");
@@ -88,13 +65,9 @@ function guoHome(guoCourses) {
       if (guoTopic === "计算机") location.hash = "computing";
       else if (guoTopic === "计算机基础") location.href = "list.html";
       else if (guoTopic === "程序设计") location.href = "list.html?category=" + encodeURIComponent("程序设计与开发");
-      else guoStageNotice(guoTopic);
     };
     guoGrid.append(guoButton);
   });
-  const guoPromo = document.querySelector(".guo_promo_a");
-  guoPromo.querySelector("b").textContent = guoIsComputing ? "严选好课限时免费学" : "AI 副业带货　掘金计划";
-  guoPromo.dataset.planned = guoIsComputing ? "严选好课" : "AI 副业带货掘金计划";
   guoBanner.querySelector(".guo_banner_link")?.remove();
   if (guoIsComputing) {
     const guoCourseLink = guoMake("a", "banner_link", "立即学习");
@@ -112,11 +85,11 @@ function guoHome(guoCourses) {
     guoDate.append(guoMake("i","","未开始"), guoIndex === 0 ? " 12月03日 19:00–20:00" : " 12月03日 19:30–21:30");
     guoCopy.append(guoDate,guoMake("b","",guoSession),guoMake("small","",guoIsComputing ? "计算机公开课" : "有道专四备考"));
     const guoReserve = guoMake("button","reserve","预约");
-    guoReserve.onclick = () => guoStageNotice("直播预约");
-    guoRow.append(guoMake("span","avatar", guoIsComputing ? "课" : "讲"),guoCopy,guoReserve);
+
+    guoRow.append(guoPortrait(guoIndex),guoCopy,guoReserve);
     guoLive.append(guoRow);
   });
-  guoById("home_courses").replaceChildren(...guoCourses.slice(0,3).map(guoCourseRow));
+  guoHomeFeed(guoCourses);
 }
 
 function guoList(guoCourses) {
@@ -175,7 +148,7 @@ function guoDetail(guoCourses) {
     dates: guoFirst ? "2026–09–21 至 2027–01–10" : "本学期课程",
     progress: "进行至第" + guoCourse.week + "周" + (guoFirst ? "，共16周" : ""),
     description: guoCourse.summary, goal: "理解" + guoCourse.chapters.slice(0,2).join("、") + "等核心内容，并能在学习任务中应用。",
-    review_tab: guoFirst ? "评价(5225)" : "评价", review_text: guoFirst ? "课程评分　4.7　★★★★★" : "暂无课程评价"
+    review_tab: "评价(" + guoCourse.ratingCount + ")"
   };
   for (const [guoKey,guoValue] of Object.entries(guoFields)) guoById(guoKey).textContent = guoValue;
   guoById("detail_cover").style.backgroundImage = "url(images/" + guoCourse.cover + ")";
@@ -204,11 +177,13 @@ function guoDetail(guoCourses) {
     guoDiagram.append(guoNode);
   });
   guoGraph.append(guoDiagram);
+  guoCourseReviews(guoCourse);
   guoById("detail_status").hidden = true;
   guoById("article").hidden = false;
   guoById("join").hidden = false;
   guoEnableEnrollment(guoCourse.id);
-  guoById("share").onclick = () => guoMessage("课程链接",location.href);
+  if (["#guo_reviews", "#guo_outline"].includes(location.hash)) document.querySelector(location.hash).scrollIntoView();
+  guoById("share").onclick = () => navigator.clipboard?.writeText(location.href).catch(() => {});
   const guoTabs = [...document.querySelectorAll(".guo_tabs a")];
   function guoSelect(guoTab) {
     for (const guoLink of guoTabs) {
@@ -240,13 +215,15 @@ async function guoStart() {
     if (!guoResponse.ok) throw new Error("无法加载课程数据");
     const guoCourses = await guoResponse.json();
     if (guoPage === "home") {
+      guoCarousel();
       guoHome(guoCourses);
       window.addEventListener("hashchange", () => { guoHome(guoCourses); window.scrollTo(0,0); });
     } else if (guoPage === "list") guoList(guoCourses);
     else if (guoPage === "detail") guoDetail(guoCourses);
     else guoExtraPage(guoCourses);
   } catch (guoError) {
-    guoMessage("课程加载失败", location.protocol === "file:" ? "请用 VS Code 的 Live Server 打开项目，以便加载本地 JSON。" : "请检查 data/courses.json 后刷新页面。");
+    const guoStatus = guoMake("p", "", "课程加载失败，请通过 Live Server 打开页面并检查课程数据。");
+    document.querySelector("main").prepend(guoStatus);
     console.error(guoError);
   }
 }
