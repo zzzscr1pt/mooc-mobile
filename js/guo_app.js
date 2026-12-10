@@ -78,13 +78,13 @@ function guoHome(guoCourses) {
   guoBanner.setAttribute("aria-label", guoTitle.textContent);
 
   const guoTopics = guoIsComputing ? ["名师公开课","计算机基础","程序设计","人工智能","网络安全","考研","期末突击","专升本","AI技能","大学英语"] : ["一流课程","认证学习","计算机","理工科","名师公开课","大学规划","期末突击","考研","专升本","求职就业"];
-  const guoSymbols = guoIsComputing ? ["▶","‹/›","✣","✦","⬟","◆","▤","▣","▰","▣"] : ["♛","▣","‹/›","⚙","▶","✣","▤","◆","▣","▰"];
+  const guoIconOrder = guoIsComputing ? [4,2,5,0,3,7,6,8,9,1] : [0,1,2,3,4,5,6,7,8,9];
   const guoGrid = guoById("shortcut_grid");
   guoGrid.replaceChildren();
   guoTopics.forEach((guoTopic, guoIndex) => {
     const guoButton = guoMake("button", "shortcut");
-    const guoIcon = guoMake("span", "pict", guoSymbols[guoIndex]);
-    guoIcon.classList.add("guo_pict_" + guoIndex);
+    const guoIcon = guoMake("span", "pict");
+    guoIcon.classList.add("guo_pict_" + guoIconOrder[guoIndex]);
     guoIcon.setAttribute("aria-hidden", "true");
     guoButton.append(guoIcon, guoTopic);
     guoButton.onclick = () => {
@@ -95,6 +95,15 @@ function guoHome(guoCourses) {
     };
     guoGrid.append(guoButton);
   });
+  const guoPromo = document.querySelector(".guo_promo_a");
+  guoPromo.querySelector("b").textContent = guoIsComputing ? "严选好课限时免费学" : "AI 副业带货　掘金计划";
+  guoPromo.dataset.planned = guoIsComputing ? "严选好课" : "AI 副业带货掘金计划";
+  guoBanner.querySelector(".guo_banner_link")?.remove();
+  if (guoIsComputing) {
+    const guoCourseLink = guoMake("a", "banner_link", "立即学习");
+    guoCourseLink.href = "detail.html?id=9";
+    guoBanner.append(guoCourseLink);
+  }
   guoById("live_title").textContent = guoIsComputing ? "最新直播" : "最近直播";
   const guoLive = guoById("live_rows");
   guoLive.replaceChildren();
@@ -182,8 +191,22 @@ function guoDetail(guoCourses) {
     guoById("chapters").append(guoChapter);
   });
   const guoGraph = guoById("graph_content");
-  guoGraph.append(guoMake("b","graph_root",guoCourse.title));
-  for(const guoTopic of guoCourse.chapters.slice(0,5)) guoGraph.append(guoMake("span","graph_node",guoTopic));
+  const guoDiagram = guoMake("div","diagram");
+  guoDiagram.append(guoMake("b","graph_root",guoCourse.title));
+  guoCourse.chapters.forEach((guoTopic, guoIndex) => {
+    const guoAngle = 2 * Math.PI * guoIndex / guoCourse.chapters.length;
+    const guoNode = guoMake("button","graph_node",guoTopic);
+    guoNode.style.left = (50 + 35 * Math.cos(guoAngle)) + "%";
+    guoNode.style.top = (50 + 35 * Math.sin(guoAngle)) + "%";
+    guoNode.onclick = () => {
+      const guoTarget = guoById("chapters").children[guoIndex];
+      guoTarget.open = true;
+      guoTarget.scrollIntoView({block:"center"});
+      guoTarget.querySelector("summary").focus({preventScroll:true});
+    };
+    guoDiagram.append(guoNode);
+  });
+  guoGraph.append(guoDiagram);
   guoById("detail_status").hidden = true;
   guoById("article").hidden = false;
   guoById("join").hidden = false;
