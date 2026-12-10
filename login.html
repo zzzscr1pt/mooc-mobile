@@ -1,0 +1,24 @@
+<!-- 姓名：郭金瑞 | 学号：24001011125 | 日期：2026-12-10 -->
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>登录 · 中国大学MOOC</title><link rel="stylesheet" href="css/guojinrui.css"><script src="js/guo_front.js" defer></script><script src="js/guo_app.js" defer></script></head>
+<body data-page="login"><div class="guo_app">
+<div class="guo_status" aria-hidden="true"><b>14:29<span>♩</span></b><i class="guo_island"><em>♧</em></i><b class="guo_radio">▮▮▮ <small>5G</small> <small class="guo_battery">45</small></b></div>
+<header class="guo_subhead"><a href="profile.html" aria-label="返回">‹</a><h1>登录</h1><a id="guo_register_link" href="register.html">注册</a></header>
+
+<main class="guo_auth">
+  <img class="guo_auth_logo" src="images/mascot.webp" alt="">
+  <h2>登录学习账号</h2>
+<p class="guo_local_note">课程作业 · 本地演示账号</p>
+  <button id="guo_demo_login" class="guo_solid" type="button">体验账号一键登录</button>
+  <details class="guo_other_login"><summary>其他演示号码登录</summary>
+    <form id="guo_login_form">
+      <label>演示号码<input id="guo_number" inputmode="numeric" pattern="000[0-9]{8}" maxlength="11" placeholder="000 开头的 11 位演示号码" required></label>
+      <label>演示密码<input id="guo_password" type="password" minlength="6" maxlength="32" autocomplete="off" required></label>
+      <button class="guo_solid">登录</button>
+    </form>
+  </details>
+  <p id="guo_form_status" role="status"></p>
+</main>
+
+<dialog id="guo_dialog"><h2 id="guo_dialog_title"></h2><p id="guo_dialog_body"></p><form method="dialog"><button>知道了</button></form></dialog></div></body></html>

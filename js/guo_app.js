@@ -20,13 +20,10 @@ function guoMessage(guoTitle, guoText) {
 
 function guoStageNotice(guoTitle) {
   const guoNotes = {
-    "立即参加": "此处是选课入口。接入账号和选课数据库后，参加的课程会出现在「学习」页。",
     "视频介绍": "当前展示课程封面与图文介绍，本阶段未配置介绍视频。",
-    "学习": "已选课程将在学习页集中展示，属于后续开发页面。",
-    "我的": "个人资料与账号入口规划在「我的」页。",
     "Hi, 小慕": "这是学习助手入口，大模型接口在后续阶段接入。"
   };
-  guoMessage(guoTitle, guoNotes[guoTitle] || "已保留截图中的入口，本次实现范围为首页、类目详情和课程详情。");
+  guoMessage(guoTitle, guoNotes[guoTitle] || "已保留截图中的入口，此扩展服务尚未接入。");
 }
 
 document.addEventListener("click", (guoEvent) => {
@@ -210,6 +207,7 @@ function guoDetail(guoCourses) {
   guoById("detail_status").hidden = true;
   guoById("article").hidden = false;
   guoById("join").hidden = false;
+  guoEnableEnrollment(guoCourse.id);
   guoById("share").onclick = () => guoMessage("课程链接",location.href);
   const guoTabs = [...document.querySelectorAll(".guo_tabs a")];
   function guoSelect(guoTab) {
@@ -234,6 +232,10 @@ function guoDetail(guoCourses) {
 
 async function guoStart() {
   try {
+    if (["login", "register", "profile"].includes(guoPage)) {
+      guoExtraPage([]);
+      return;
+    }
     const guoResponse = await fetch("data/courses.json");
     if (!guoResponse.ok) throw new Error("无法加载课程数据");
     const guoCourses = await guoResponse.json();
@@ -241,7 +243,8 @@ async function guoStart() {
       guoHome(guoCourses);
       window.addEventListener("hashchange", () => { guoHome(guoCourses); window.scrollTo(0,0); });
     } else if (guoPage === "list") guoList(guoCourses);
-    else guoDetail(guoCourses);
+    else if (guoPage === "detail") guoDetail(guoCourses);
+    else guoExtraPage(guoCourses);
   } catch (guoError) {
     guoMessage("课程加载失败", location.protocol === "file:" ? "请用 VS Code 的 Live Server 打开项目，以便加载本地 JSON。" : "请检查 data/courses.json 后刷新页面。");
     console.error(guoError);

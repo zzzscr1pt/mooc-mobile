@@ -1139,3 +1139,92 @@ body[data-page=detail] .guo_status {
   max-width:26%;
 }
 
+/* 账户、搜索与学习页面 */
+.guo_subhead, .guo_search_heading, .guo_study header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.guo_subhead {
+  position: relative;
+  min-height: 50px;
+  border-bottom: 1px solid #eee;
+}
+.guo_subhead h1 { position: absolute; left: 50%; transform: translateX(-50%); font-size: 18px; }
+.guo_subhead a:first-child { font-size: 32px; line-height: 26px; }
+.guo_auth, .guo_register, .guo_discover { padding: 18px 20px; }
+.guo_auth { text-align: center; }
+.guo_auth_logo { width: 72px; height: 72px; object-fit: cover; border-radius: 18px; margin: 60px auto 24px; }
+.guo_auth h2 { font-size: 23px; }
+.guo_local_note, #guo_code_hint, #guo_form_status { margin: 12px 0 20px; font-size: 14px; color: #586c63; }
+.guo_solid, .guo_other_login summary {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+  padding: 12px;
+  text-align: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+.guo_solid { background: #1aaf73; color: white; margin: 22px 0 12px; }
+.guo_other_login summary { border: 1px solid #ddd; list-style: none; }
+.guo_auth form, .guo_register form { text-align: left; }
+.guo_auth label, .guo_register label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 15px;
+}
+.guo_auth input, .guo_register input:not([type=checkbox]) {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 8px 4px;
+}
+.guo_register .guo_agree { font-size: 13px; color: #666; border: 0; }
+#guo_get_code { color: #167a52; font-size: 13px; }
+.guo_register #guo_code_hint:empty, #guo_form_status:empty { display: none; }
+.guo_my, .guo_study { min-height: calc(100dvh - 51px); padding: 20px 14px 98px; background: #f7f7f7; }
+.guo_my { background: linear-gradient(#d4f0f1, #edfff4 170px, #f7f7f7 345px); }
+.guo_my_header { display: flex; align-items: center; gap: 14px; padding: 24px 8px; }
+.guo_my_header img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; }
+.guo_my_header h1, .guo_study h1 { font-size: 22px; }
+.guo_my_header a, #guo_study_login, .guo_study header a, #guo_results > a { color: #13754e; }
+.guo_stats { display: flex; justify-content: space-around; text-align: center; padding: 12px 0 20px; }
+.guo_stats span { display: grid; gap: 6px; font-size: 14px; }
+.guo_stats b { font-size: 20px; }
+.guo_member, .guo_study_banner, .guo_search_ad {
+  background: linear-gradient(110deg, #433136, #2f2529 50%, #725036);
+  color: #ffe5b6;
+  padding: 18px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.guo_my_menu, .guo_study section { margin-top: 14px; padding: 8px 14px; border-radius: 10px; background: white; }
+.guo_my_menu a, .guo_my_menu button { display: flex; width: 100%; justify-content: space-between; padding: 17px 0; }
+.guo_my_menu span { color: #aaa; }
+.guo_study header { padding: 0 0 16px; }
+.guo_study_banner, .guo_search_ad {
+  background: linear-gradient(120deg, #ffdf79, #ffd3a0);
+  color: #483015;
+  font-size: 22px;
+  text-align: center;
+}
+.guo_study h2, .guo_discover h2 { font-size: 18px; margin: 7px 0 12px; }
+#guo_study_courses, #guo_result_rows { font-size: 14px; line-height: 1.6; }
+#guo_study_login, #guo_results > a { display: inline-block; margin: 14px 0; }
+.guo_findbar { display: flex; align-items: center; gap: 8px; margin-bottom: 21px; }
+.guo_findbar input { min-width: 0; flex: 1; border: 1px solid var(--guo_green); border-radius: 20px; padding: 9px 12px; }
+.guo_findbar button { color: #13754e; }
+.guo_discover section { margin: 22px 0; }
+.guo_hot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; counter-reset: guo_rank; }
+.guo_hot a::before { counter-increment: guo_rank; content: counter(guo_rank); color: #eb833c; padding-right: 8px; }
+.guo_search_heading { padding: 0; }
+.guo_search_heading button { font-size: 13px; color: #777; }
+.guo_search_term { display: inline-block; padding: 5px 0; font-size: 14px; }
+#guo_history a { padding: 6px 10px; background: #f4f4f4; border-radius: 14px; margin: 0 6px 6px 0; }
+

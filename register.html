@@ -1,0 +1,22 @@
+<!-- 姓名：郭金瑞 | 学号：24001011125 | 日期：2026-12-10 -->
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手机号注册 · 中国大学MOOC</title><link rel="stylesheet" href="css/guojinrui.css"><script src="js/guo_front.js" defer></script><script src="js/guo_app.js" defer></script></head>
+<body data-page="register"><div class="guo_app">
+<div class="guo_status" aria-hidden="true"><b>14:29<span>♩</span></b><i class="guo_island"><em>♧</em></i><b class="guo_radio">▮▮▮ <small>5G</small> <small class="guo_battery">45</small></b></div>
+<header class="guo_subhead"><a href="login.html" aria-label="返回">‹</a><h1>手机号注册</h1></header>
+
+<main class="guo_register">
+<p class="guo_local_note">课程作业 · 本地演示账号</p>
+  <form id="guo_register_form">
+    <label>演示号码<input id="guo_number" inputmode="numeric" pattern="000[0-9]{8}" maxlength="11" placeholder="000 开头，共 11 位" required></label>
+    <label>验证码<input id="guo_code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required><button type="button" id="guo_get_code">获取演示码</button></label>
+    <p id="guo_code_hint" role="status"></p>
+    <label>密码<input id="guo_password" type="password" minlength="6" maxlength="32" autocomplete="off" placeholder="设置 6–32 位演示密码" required></label>
+    <button class="guo_solid">注册并登录</button>
+    <label class="guo_agree"><input type="checkbox" required>同意在本机浏览器保存本次练习账号</label>
+  </form>
+  <p id="guo_form_status" role="status"></p>
+</main>
+
+<dialog id="guo_dialog"><h2 id="guo_dialog_title"></h2><p id="guo_dialog_body"></p><form method="dialog"><button>知道了</button></form></dialog></div></body></html>
