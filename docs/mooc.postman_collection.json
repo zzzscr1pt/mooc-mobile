@@ -1,0 +1,1297 @@
+{
+  "info": {
+    "name": "郭金瑞 · 慕课阶段二",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "projectUrl",
+      "value": ""
+    },
+    {
+      "key": "publishableKey",
+      "value": ""
+    },
+    {
+      "key": "adminJwt",
+      "value": ""
+    },
+    {
+      "key": "testCategoryId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "公开接口与匿名拦截",
+      "item": [
+        {
+          "name": "01 课程分页",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_courses?guo_page=1&guo_size=2",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_courses"
+              ],
+              "query": [
+                {
+                  "key": "guo_page",
+                  "value": "1"
+                },
+                {
+                  "key": "guo_size",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data.list.length).to.be.at.most(2); pm.expect(guoResult.data.total).to.be.at.least(0); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_courses?guo_page=1&guo_size=2",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "guo_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"page\": 1,\n    \"size\": 2,\n    \"total\": 13,\n    \"list\": [\n      {\n        \"id\": 1,\n        \"title\": \"大学计算机\",\n        \"school\": \"北京理工大学\",\n        \"cover\": \"course-ai.webp\",\n        \"category\": \"计算机基础与应用\",\n        \"week\": 11,\n        \"learners\": 9155,\n        \"summary\": \"本课程围绕计算机系统、信息表示、算法与人工智能展开，帮助学习者建立计算思维，理解数字技术在实际生活中的应用。\",\n        \"chapters\": [\n          \"基于计算机的问题求解\",\n          \"计算机信息数字化基础\",\n          \"计算机的工作原理与硬件体系结构\",\n          \"计算机软件平台\",\n          \"计算机网络平台\",\n          \"关于计算\",\n          \"算法与程序设计\",\n          \"人工智能基础\",\n          \"机器学习\"\n        ],\n        \"score\": 4.7,\n        \"ratingCount\": 5225,\n        \"reviews\": [\n          \"自己动手把一句指令拆成取指、译码和执行，第一次明白程序是怎样在机器里跑起来的。\",\n          \"我在「计算机信息数字化基础」这一节停下来试了两遍，第一次没想通的地方，在做完练习后就连起来了。\",\n          \"很喜欢《大学计算机》的案例。老师先讲思路，再演示每一步，我能边看边做笔记。\",\n          \"以前只知道一些零散概念，学完「机器学习」以后，再回头看第一章，比刚开始顺畅很多。\"\n        ]\n      },\n      {\n        \"id\": 2,\n        \"title\": \"数字图像处理\",\n        \"school\": \"武汉大学\",\n        \"cover\": \"course-imaging.webp\",\n        \"category\": \"计算机基础与应用\",\n        \"week\": 13,\n        \"learners\": 1161,\n        \"summary\": \"从像素、采样和颜色空间出发，了解数字图像增强、分析与处理的基本方法。\",\n        \"chapters\": [\n          \"数字图像基础\",\n          \"图像增强\",\n          \"图像分析\"\n        ],\n        \"score\": 4.8,\n        \"ratingCount\": 164,\n        \"reviews\": [\n          \"把同一张灰度照片用两种方法增强，暗部细节的变化一下就看出来了。\",\n          \"我在「图像增强」这一节停下来试了两遍，第一次没想通的地方，在做完练习后就连起来了。\",\n          \"很喜欢《数字图像处理》的案例。老师先讲思路，再演示每一步，我能边看边做笔记。\",\n          \"以前只知道一些零散概念，学完「图像分析」以后，再回头看第一章，比刚开始顺畅很多。\"\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "02 课程详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_course?guo_id=1",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_course"
+              ],
+              "query": [
+                {
+                  "key": "guo_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data.id).to.equal(1); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_course?guo_id=1",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_course"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"大学计算机\",\n    \"school\": \"北京理工大学\",\n    \"cover\": \"course-ai.webp\",\n    \"category\": \"计算机基础与应用\",\n    \"week\": 11,\n    \"learners\": 9155,\n    \"summary\": \"本课程围绕计算机系统、信息表示、算法与人工智能展开，帮助学习者建立计算思维，理解数字技术在实际生活中的应用。\",\n    \"chapters\": [\n      \"基于计算机的问题求解\",\n      \"计算机信息数字化基础\",\n      \"计算机的工作原理与硬件体系结构\",\n      \"计算机软件平台\",\n      \"计算机网络平台\",\n      \"关于计算\",\n      \"算法与程序设计\",\n      \"人工智能基础\",\n      \"机器学习\"\n    ],\n    \"score\": 4.7,\n    \"ratingCount\": 5225,\n    \"reviews\": [\n      \"自己动手把一句指令拆成取指、译码和执行，第一次明白程序是怎样在机器里跑起来的。\",\n      \"我在「计算机信息数字化基础」这一节停下来试了两遍，第一次没想通的地方，在做完练习后就连起来了。\",\n      \"很喜欢《大学计算机》的案例。老师先讲思路，再演示每一步，我能边看边做笔记。\",\n      \"以前只知道一些零散概念，学完「机器学习」以后，再回头看第一章，比刚开始顺畅很多。\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "03 搜索",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_search?guo_kw=数字图像&guo_page=1&guo_size=10",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_search"
+              ],
+              "query": [
+                {
+                  "key": "guo_kw",
+                  "value": "数字图像"
+                },
+                {
+                  "key": "guo_page",
+                  "value": "1"
+                },
+                {
+                  "key": "guo_size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data.list.map(x=>x.id)).to.include(2); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_search?guo_kw=数字图像&guo_page=1&guo_size=10",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_search"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_kw",
+                      "value": "数字图像"
+                    },
+                    {
+                      "key": "guo_page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "guo_size",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"page\": 1,\n    \"size\": 10,\n    \"total\": 1,\n    \"list\": [\n      {\n        \"id\": 2,\n        \"title\": \"数字图像处理\",\n        \"school\": \"武汉大学\",\n        \"cover\": \"course-imaging.webp\",\n        \"category\": \"计算机基础与应用\",\n        \"week\": 13,\n        \"learners\": 1161,\n        \"summary\": \"从像素、采样和颜色空间出发，了解数字图像增强、分析与处理的基本方法。\",\n        \"chapters\": [\n          \"数字图像基础\",\n          \"图像增强\",\n          \"图像分析\"\n        ],\n        \"score\": 4.8,\n        \"ratingCount\": 164,\n        \"reviews\": [\n          \"把同一张灰度照片用两种方法增强，暗部细节的变化一下就看出来了。\",\n          \"我在「图像增强」这一节停下来试了两遍，第一次没想通的地方，在做完练习后就连起来了。\",\n          \"很喜欢《数字图像处理》的案例。老师先讲思路，再演示每一步，我能边看边做笔记。\",\n          \"以前只知道一些零散概念，学完「图像分析」以后，再回头看第一章，比刚开始顺畅很多。\"\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "04 分类",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_categories",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_categories"
+              ],
+              "query": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_categories",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_categories"
+                  ],
+                  "query": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"计算机基础与应用\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"程序设计与开发\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"软件工程\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"网络技术\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "05 课程章节",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_chapters?guo_id=1",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_chapters"
+              ],
+              "query": [
+                {
+                  "key": "guo_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data[0]).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_chapters?guo_id=1",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_chapters"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": [\n    \"基于计算机的问题求解\",\n    \"计算机信息数字化基础\",\n    \"计算机的工作原理与硬件体系结构\",\n    \"计算机软件平台\",\n    \"计算机网络平台\",\n    \"关于计算\",\n    \"算法与程序设计\",\n    \"人工智能基础\",\n    \"机器学习\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "06 课程评价",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_reviews?guo_id=1",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_reviews"
+              ],
+              "query": [
+                {
+                  "key": "guo_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data[0]).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_reviews?guo_id=1",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_reviews"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": [\n    \"自己动手把一句指令拆成取指、译码和执行，第一次明白程序是怎样在机器里跑起来的。\",\n    \"我在「计算机信息数字化基础」这一节停下来试了两遍，第一次没想通的地方，在做完练习后就连起来了。\",\n    \"很喜欢《大学计算机》的案例。老师先讲思路，再演示每一步，我能边看边做笔记。\",\n    \"以前只知道一些零散概念，学完「机器学习」以后，再回头看第一章，比刚开始顺畅很多。\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "07 未找到课程",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_course?guo_id=0",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_course"
+              ],
+              "query": [
+                {
+                  "key": "guo_id",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(404));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(404); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_course?guo_id=0",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_course"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_id",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 404,\n  \"message\": \"找不到该课程\",\n  \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "08 页码错误",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_courses?guo_page=0",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_courses"
+              ],
+              "query": [
+                {
+                  "key": "guo_page",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(400));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(400); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_courses?guo_page=0",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_courses"
+                  ],
+                  "query": [
+                    {
+                      "key": "guo_page",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 400,\n  \"message\": \"页码应大于 0，每页条数应在 1 到 100 之间\",\n  \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "匿名创建被拦截",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_create"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(401));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(401); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data).to.be.null; });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_create"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 401,\n  \"message\": \"未登录\",\n  \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "匿名更新被拦截",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_update",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_update"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": 0,\n  \"guo_values\": {\n    \"name\": \"接口校验\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(401));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(401); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data).to.be.null; });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_update",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_update"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": 0,\n  \"guo_values\": {\n    \"name\": \"接口校验\"\n  }\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 401,\n  \"message\": \"未登录\",\n  \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "匿名删除被拦截",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_delete",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_delete"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": 0\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(401));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(401); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data).to.be.null; });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_delete",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_delete"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": 0\n}"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 401,\n  \"message\": \"未登录\",\n  \"data\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "管理员顺序测试（有效管理员 JWT）",
+      "item": [
+        {
+          "name": "创建临时分类并记录编号",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminJwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_create"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "if (guoResult.code === 0) pm.collectionVariables.set(\"testCategoryId\", String(guoResult.data.id));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminJwt}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_create"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"id\": 123,\n    \"name\": \"接口校验-示例\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "修改本次创建的分类",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminJwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_update",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_update"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": {{testCategoryId}},\n  \"guo_values\": {\n    \"name\": \"已修改-{{$guid}}\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminJwt}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_update",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_update"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": {{testCategoryId}},\n  \"guo_values\": {\n    \"name\": \"已修改-{{$guid}}\"\n  }\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"id\": 123,\n    \"name\": \"已修改-示例\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "删除本次创建的分类",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminJwt}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_delete",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_delete"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": {{testCategoryId}}\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(200));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(0); });",
+                  "if (guoResult.code === 0) pm.collectionVariables.unset(\"testCategoryId\");"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminJwt}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_delete",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_delete"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_id\": {{testCategoryId}}\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"id\": 123\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
