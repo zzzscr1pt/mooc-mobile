@@ -42,8 +42,8 @@ const guoReaders = ["陈海萍825", "一肖而过", "朱泠", "山间拾光"];
 
 function guoHomeFeed(guoCourses) {
   const guoOrder = [10,12,11,13,2,9];
-  const guoCards = guoOrder.map((guoId) => {
-    const guoCourse = guoCourses.find(guoItem => guoItem.id === guoId);
+  const guoCards = guoOrder.map(guoId => guoCourses.find(guoItem => guoItem.id === guoId)).filter(Boolean).map(guoCourse => {
+    const guoId = guoCourse.id;
     const guoCard = guoMake("a","hot_card");
     guoCard.href = "detail.html?id=" + guoId;
     const guoCover = guoMake("div","hot_cover");
@@ -54,8 +54,8 @@ function guoHomeFeed(guoCourses) {
     return guoCard;
   });
   guoById("home_courses").replaceChildren(...guoCards);
-  const guoFeatured = [1, 2, 7, 9].map((guoId, guoIndex) => {
-    const guoCourse = guoCourses.find(guoItem => guoItem.id === guoId);
+  const guoFeatured = [1, 2, 7, 9].map(guoId => guoCourses.find(guoItem => guoItem.id === guoId)).filter(guoCourse => guoCourse?.reviews.length).map((guoCourse, guoIndex) => {
+    const guoId = guoCourse.id;
     const guoCard = guoMake("a","quote");
     guoCard.href = "detail.html?id=" + guoId + "#guo_reviews";
     const guoAuthor = guoMake("header");
@@ -67,12 +67,12 @@ function guoHomeFeed(guoCourses) {
 }
 
 function guoCourseReviews(guoCourse) {
-  const guoTopic = guoCourse.chapters[0];
+  const guoTopic = guoCourse.chapters[0] || guoCourse.title;
   const guoQuestions = guoById("questions");
   guoQuestions.append(guoMake("p","","Q1：学习这门课程需要哪些基础？"),
     guoMake("p","","A1：课程从「" + guoTopic + "」讲起，每周配有案例和练习。建议先看老师的演示，记下操作步骤，再独立完成单元任务。遇到不熟悉的内容，可以结合课程目录回看相应章节。"),
     guoMake("p","","Q2：怎样安排每周的学习？"),
-    guoMake("p","","A2：每周留出两次学习时间，一次听课，一次实践。完成「" + guoCourse.chapters[1] + "」后，可以用自己的例子检验学习效果。"));
+    guoMake("p","","A2：每周留出两次学习时间，一次听课，一次实践。完成「" + (guoCourse.chapters[1] || guoTopic) + "」后，可以用自己的例子检验学习效果。"));
   const guoMore = guoById("expand");
   guoMore.onclick = () => {
     const guoOpen = guoQuestions.classList.toggle("guo_expanded");

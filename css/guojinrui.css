@@ -1209,3 +1209,22 @@ body.guo_computing .guo_banner p {
 .guo_highlights,#guo_home_courses,.guo_slides {user-select:none}
 .guo_likes::before {content:""; width:14px; height:14px; display:inline-block; margin-right:4px; vertical-align:-2px; background:url(../images/like.svg) center/contain no-repeat}
 .guo_computing .guo_home_section:has(#guo_home_courses) {margin:10px 12px; padding:15px 12px; border-radius:10px; background:white; box-shadow:0 0 0 10px #f6f6f6}
+
+/* 第三阶段：状态与导航动效 */
+.guo_auth_status {padding:0 20px; text-align:center}
+.guo_list_end {background:#f7f7f7; padding:0 16px 22px; text-align:center; color:#666; font-size:13px}
+.guo_discover_footer>a {display:none; color:#13754e; margin:14px 0}
+.guo_discover:has(#guo_results:not([hidden])) .guo_discover_footer>section {display:none}
+.guo_discover:has(#guo_results:not([hidden])) .guo_discover_footer>a {display:inline-block}
+
+@media (prefers-reduced-motion:no-preference) {
+  .guo_dots button::after {transition:width .22s ease,background-color .22s ease}
+  .guo_hot_card {transition:transform .16s ease, border-color .16s ease}
+  .guo_hot_card:active {transform:scale(.96); border-color:#73cdaa}
+  .guo_filter_all:not([hidden]) {animation:guo_filter_reveal .2s ease-out both}
+}
+
+@keyframes guo_filter_reveal {
+  from {opacity:0; transform:translateY(-8px)}
+  to {opacity:1; transform:translateY(0)}
+}

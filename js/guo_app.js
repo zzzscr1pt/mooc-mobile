@@ -92,12 +92,12 @@ function guoHome(guoCourses) {
   guoHomeFeed(guoCourses);
 }
 
-function guoList(guoCourses) {
+function guoList(guoCourses, guoCategoryNames = guoCategories) {
   const guoUrl = new URL(location.href);
   const guoKeyword = (guoUrl.searchParams.get("q") || "").trim();
   let guoCategory = guoUrl.searchParams.get("category") || (guoKeyword ? "全部" : guoCategories[1]);
-  const guoAvailable = [...guoCategories, "全部"];
-  if (!guoAvailable.includes(guoCategory)) guoCategory = guoCategories[1];
+  const guoAvailable = [...new Set([...guoCategoryNames, "全部"])];
+  if (!guoAvailable.includes(guoCategory)) guoCategory = "全部";
   function guoDraw() {
     const guoMatches = guoCourses.filter((guoCourse) =>
       (guoCategory === "全部" || guoCourse.category === guoCategory) &&
@@ -211,19 +211,27 @@ async function guoStart() {
       guoExtraPage([]);
       return;
     }
-    const guoResponse = await fetch("data/courses.json");
-    if (!guoResponse.ok) throw new Error("无法加载课程数据");
-    const guoCourses = await guoResponse.json();
+    const guoCourses = await guoLoadCourses();
     if (guoPage === "home") {
       guoCarousel();
       guoHome(guoCourses);
       window.addEventListener("hashchange", () => { guoHome(guoCourses); window.scrollTo(0,0); });
-    } else if (guoPage === "list") guoList(guoCourses);
+    } else if (guoPage === "list") {
+      let guoNames = guoCategories;
+      if (guoSupabaseUrl) {
+        const guoRows = await guoReadApi("guo_categories");
+        const guoNamesFromApi = guoRows.map(guoRow => guoRow.name);
+        guoNames = [...new Set([...guoCategories.filter(guoName => guoNamesFromApi.includes(guoName)), ...guoNamesFromApi])];
+      }
+      guoList(guoCourses, guoNames);
+    }
     else if (guoPage === "detail") guoDetail(guoCourses);
     else guoExtraPage(guoCourses);
   } catch (guoError) {
-    const guoStatus = guoMake("p", "", "课程加载失败，请通过 Live Server 打开页面并检查课程数据。");
-    document.querySelector("main").prepend(guoStatus);
+    const guoStatus = guoById("detail_status") || guoById("list_status") || guoMake("p");
+    guoStatus.textContent = "课程加载失败。" + guoError.message;
+    guoStatus.hidden = false;
+    if (!guoStatus.isConnected) document.querySelector("main").prepend(guoStatus);
     console.error(guoError);
   }
 }
