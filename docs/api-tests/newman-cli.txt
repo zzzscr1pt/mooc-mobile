@@ -1,0 +1,109 @@
+newman
+
+郭金瑞 · 慕课阶段二
+
+□ 公开接口与匿名拦截
+└ 01 课程分页
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_courses?guo_page=1&guo_size=2 [200 OK, 2.39kB, 147ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 02 课程详情
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_course?guo_id=1 [200 OK, 1.48kB, 21ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 03 搜索
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_search?guo_kw=数字图像&guo_page=1&guo_size=10 [200 OK, 1.23kB, 16ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 04 分类
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_categories [200 OK, 482B, 34ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 05 课程章节
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_chapters?guo_id=1 [200 OK, 567B, 8ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 06 课程评价
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_reviews?guo_id=1 [200 OK, 826B, 11ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 07 未找到课程
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_course?guo_id=0 [404 Not Found, 349B, 12ms]
+  √  HTTP 状态
+  √  统一响应体
+
+└ 08 页码错误
+  GET http://127.0.0.1:55484/rest/v1/rpc/guo_courses?guo_page=0 [400 Bad Request, 388B, 23ms]
+  √  HTTP 状态
+  √  统一响应体
+
+└ 匿名创建被拦截
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_create [401 Unauthorized, 343B, 44ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 匿名更新被拦截
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_update [401 Unauthorized, 343B, 20ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+└ 匿名删除被拦截
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_delete [401 Unauthorized, 343B, 316ms]
+  √  HTTP 状态
+  √  统一响应体
+  √  响应内容
+
+□ 管理员顺序测试（有效管理员 JWT）
+└ 创建临时分类并记录编号
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_create [200 OK, 391B, 45ms]
+  √  HTTP 状态
+  √  统一响应体
+
+└ 修改本次创建的分类
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_update [200 OK, 388B, 28ms]
+  √  HTTP 状态
+  √  统一响应体
+
+└ 删除本次创建的分类
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_delete [200 OK, 329B, 38ms]
+  √  HTTP 状态
+  √  统一响应体
+
+□ 普通用户权限验证
+└ 普通用户创建被拦截
+  POST http://127.0.0.1:55484/rest/v1/rpc/guo_admin_create [403 Forbidden, 352B, 6ms]
+  √  普通用户不能新增分类
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                15 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                15 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                38 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.4s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 5.91kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 51ms [min: 6ms, max: 316ms, s.d.: 78ms] │
+└────────────────────────────────────────────────────────────────┘

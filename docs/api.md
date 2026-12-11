@@ -57,3 +57,7 @@ apikey: <publishable key>
 课程不存在时返回 HTTP 404 和 `{"code":404,"message":"找不到该课程","data":null}`。业务函数的成功与失败均使用 code、message、data。HTTP 400 表示参数错误，401 表示缺少用户身份，403 表示账号缺少管理权限。Supabase 网关在进入函数前拒绝无效的 API Key 或 JWT 时，会返回平台自身的错误格式。
 
 数据库字段与关系见同目录 `database.md`；可导入的测试集合含成功、失败和管理鉴权用例。完整账号体系及后台界面属于指导书阶段四。
+
+## 本次运行证据
+
+在本机临时 PostgreSQL 与 PostgREST 上实际执行了建表、种子和 SQL 校验脚本。Postman 的命令行运行器 Newman 完成 15 次 HTTP 请求和 38 项断言。截图和脱敏结果位于 [api-tests](api-tests/)，覆盖公开读取、参数校验、匿名 401、普通用户 403 和管理员的创建、修改、删除。这里使用测试身份模拟 Supabase Auth 的用户声明；Supabase 托管项目的部署与密钥需在项目控制台单独配置。

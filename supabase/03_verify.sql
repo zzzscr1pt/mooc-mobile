@@ -28,7 +28,7 @@ end $$;
 
 select set_config('request.jwt.claims','{"role":"authenticated","sub":"00000000-0000-4000-8000-000000000001","app_metadata":{"guo_admin":true}}',true);
 do $$
-declare guo_category integer; guo_course integer; guo_chapter integer; guo_values jsonb;
+declare guo_category integer; guo_course integer; guo_chapter_id integer; guo_values jsonb;
 begin
   guo_values := jsonb_build_object('name','阶段二验证-' || txid_current());
   guo_category := (public.guo_admin_create('category',guo_values) #>> '{data,id}')::integer;
@@ -37,16 +37,15 @@ begin
   guo_course := (public.guo_admin_create('course',guo_values) #>> '{data,id}')::integer;
   if guo_course is null then raise exception '管理员新增课程失败'; end if;
   guo_values := jsonb_build_object('course_id',guo_course,'position',1,'title','测试章节');
-  guo_chapter := (public.guo_admin_create('chapter',guo_values) #>> '{data,id}')::integer;
-  if guo_chapter is null then raise exception '管理员新增章节失败'; end if;
-  if (public.guo_admin_update('chapter',guo_chapter,'{"title":"修改后的章节"}') #>> '{data,title}')
+  guo_chapter_id := (public.guo_admin_create('chapter',guo_values) #>> '{data,id}')::integer;
+  if guo_chapter_id is null then raise exception '管理员新增章节失败'; end if;
+  if (public.guo_admin_update('chapter',guo_chapter_id,'{"title":"修改后的章节"}') #>> '{data,title}')
      is distinct from '修改后的章节' then raise exception '管理员修改失败'; end if;
   if (public.guo_course(guo_course) #>> '{data,chapters,0}') is distinct from '修改后的章节' then raise exception '详情关联失败'; end if;
   if (public.guo_admin_delete('category',guo_category)->>'code')::integer <> 409 then raise exception '分类引用保护失败'; end if;
   if (public.guo_admin_delete('course',guo_course)->>'code')::integer <> 0 then raise exception '管理员删除课程失败'; end if;
   if
-     exists(select 1 from guo_private.guo_chapter where id=guo_chapter) then raise exception '课程删除或级联失败'; end if;
+     exists(select 1 from guo_private.guo_chapter h where h.id=guo_chapter_id) then raise exception '课程删除或级联失败'; end if;
   if (public.guo_admin_delete('category',guo_category)->>'code')::integer <> 0 then raise exception '管理员删除失败'; end if;
 end $$;
 rollback;
-

@@ -19,6 +19,10 @@
     {
       "key": "testCategoryId",
       "value": ""
+    },
+    {
+      "key": "userJwt",
+      "value": ""
     }
   ],
   "item": [
@@ -1288,6 +1292,110 @@
                 }
               ],
               "body": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"id\": 123\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "普通登录用户（有效非管理员 JWT）",
+      "item": [
+        {
+          "name": "普通账号创建分类被拦截",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishableKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userJwt}}"
+              }
+            ],
+            "url": {
+              "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+              "host": [
+                "{{projectUrl}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "rpc",
+                "guo_admin_create"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const guoResult = pm.response.json();",
+                  "pm.test(\"HTTP 状态\", () => pm.expect(pm.response.code).to.equal(403));",
+                  "pm.test(\"统一响应体\", () => { pm.expect(guoResult).to.have.all.keys(\"code\",\"message\",\"data\"); pm.expect(guoResult.code).to.equal(403); });",
+                  "pm.test(\"响应内容\", () => { pm.expect(guoResult.data).to.be.null; });"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "接口文档示例",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishableKey}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userJwt}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{projectUrl}}/rest/v1/rpc/guo_admin_create",
+                  "host": [
+                    "{{projectUrl}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "rpc",
+                    "guo_admin_create"
+                  ],
+                  "query": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_values\": {\n    \"name\": \"接口校验-{{$guid}}\"\n  }\n}"
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"code\": 403, \"message\": \"需要管理员权限\", \"data\": null}"
             }
           ]
         }
