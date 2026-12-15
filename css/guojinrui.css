@@ -72,12 +72,47 @@ img {
   isolation:isolate;
 }
 
+/* 阿里巴巴矢量图标库 · 项目 5261546，编码见 fonts/iconfont.json */
+@font-face {
+  font-family:"iconfont";
+  src:url("../fonts/iconfont.woff2") format("woff2"),
+      url("../fonts/iconfont.woff") format("woff"),
+      url("../fonts/iconfont.ttf") format("truetype");
+  font-display:block;
+}
+
 .guo_icon {
   width:22px;
   height:22px;
   display:inline-block;
   vertical-align:middle;
 }
+
+i.guo_icon {
+  font:normal 22px/1 "iconfont";
+  width:1em;
+  height:1em;
+  text-align:center;
+  letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+.guo_icon_back::before {content:"\e601"}
+.guo_icon_down::before {content:"\e602"}
+.guo_icon_filter::before {content:"\e603"}
+.guo_icon_home::before {content:"\e604"}
+.guo_icon_scan::before {content:"\e605"}
+.guo_icon_menu::before {content:"\e606"}
+.guo_icon_like::before {content:"\e607"}
+.guo_icon_learn::before {content:"\e608"}
+.guo_icon_share::before {content:"\e609"}
+.guo_icon_clock::before {content:"\e60a"}
+.guo_icon_me::before {content:"\e60b"}
+
+.guo_icon.guo_icon_menu {font-size:18px}
+.guo_icon.guo_icon_clock,.guo_icon.guo_icon_like {font-size:14px; margin-right:4px; vertical-align:-2px}
+.guo_icon.guo_icon_down {font-size:14px; margin-left:4px; vertical-align:-2px}
+.guo_smart[open] .guo_icon_down,#guo_expand[aria-expanded="true"] .guo_icon_down {transform:rotate(180deg)}
 
 .guo_home_head {
   background:linear-gradient(104deg,#267cf6 8%,#287aff 45%,#13f6a8 95%);
@@ -106,7 +141,7 @@ img {
 }
 
 .guo_searchbar .guo_icon {
-  width:21px;
+  font-size:21px;
 }
 
 .guo_searchbar input {
@@ -596,8 +631,8 @@ body.guo_computing .guo_banner p {
   flex:none;
 }
 
-#guo_filter_toggle svg {
-  width:16px;
+#guo_filter_toggle .guo_icon {
+  font-size:16px;
 }
 
 .guo_list_main {
@@ -1081,7 +1116,7 @@ body.guo_computing .guo_banner p {
   border-bottom: 1px solid #eee;
 }
 .guo_subhead h1 { position: absolute; left: 50%; transform: translateX(-50%); font-size: 18px; }
-.guo_subhead a:first-child { font-size: 32px; line-height: 26px; }
+.guo_subhead a:first-child { display:inline-flex; align-items:center; min-height:26px; }
 .guo_auth, .guo_register, .guo_discover { padding: 18px 20px; }
 .guo_auth { text-align: center; }
 .guo_auth_logo { width: 72px; height: 72px; object-fit: cover; border-radius: 18px; margin: 60px auto 24px; }
@@ -1207,7 +1242,6 @@ body.guo_computing .guo_banner p {
 .guo_review_body p {line-height:1.55; margin:12px 0 0}
 /* 横滑卡片允许鼠标拖动，保留卡片文字的正常阅读顺序。 */
 .guo_highlights,#guo_home_courses,.guo_slides {user-select:none}
-.guo_likes::before {content:""; width:14px; height:14px; display:inline-block; margin-right:4px; vertical-align:-2px; background:url(../images/like.svg) center/contain no-repeat}
 .guo_computing .guo_home_section:has(#guo_home_courses) {margin:10px 12px; padding:15px 12px; border-radius:10px; background:white; box-shadow:0 0 0 10px #f6f6f6}
 
 /* 第三阶段：状态与导航动效 */

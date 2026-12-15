@@ -16,7 +16,7 @@
 第一阶段产物包括本说明、docs/pages.md 页面清单、docs/reference/ 对照图、agents.md 和本地 Git 仓库。前台已实现八个独立 HTML 页面：首页、类目详情、课程详情、登录、注册、我的、搜索和学习。后台页面单独规划。
 
 ## 技术与目录
-采用原生 HTML5、CSS3、JavaScript、Flex/Grid。css/guojinrui.css 是八个页面共用的样式，js/ 是页面逻辑，images/ 是本地网页素材，data/ 是示例数据，docs/ 用于设计与报告。项目名、频道、标签、列表次序及移动布局以截图为依据。截图内的宣传文字在网页中用 HTML 排列，封面与推广配图使用本地无字插画。对照图仅用于报告。
+采用原生 HTML5、CSS3、JavaScript、Flex/Grid。css/guojinrui.css 是八个页面共用的样式，js/ 是页面逻辑，images/ 是本地网页素材，fonts/ 存放本地 iconfont 字体和编码表，data/ 是示例数据，docs/ 用于设计与报告。项目名、频道、标签、列表次序及移动布局以截图为依据。截图内的宣传文字在网页中用 HTML 排列，封面与推广配图使用本地无字插画。对照图仅用于报告。
 
 ## 本地运行
 用 VS Code 打开本目录，右键 index.html 后选 Open with Live Server。也可在本目录执行 python -m http.server 5500，然后打开 http://localhost:5500/ 。使用开发者工具将视口设为 430 × 932 进行对照。首页选「计算机」进入频道，再选「计算机基础」查看类目，点「大学计算机」进入带 id 的详情页。列表、详情等业务数据在本阶段用于界面联调。

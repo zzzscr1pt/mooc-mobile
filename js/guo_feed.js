@@ -76,18 +76,22 @@ function guoCourseReviews(guoCourse) {
   const guoMore = guoById("expand");
   guoMore.onclick = () => {
     const guoOpen = guoQuestions.classList.toggle("guo_expanded");
-    guoMore.textContent = guoOpen ? "收起 ﹀" : "更多 ﹀";
+    guoMore.replaceChildren(guoOpen ? "收起" : "更多", guoFontIcon("down"));
     guoMore.setAttribute("aria-expanded", String(guoOpen));
   };
   const guoRatings = guoById("ratings");
   const guoScore = guoMake("div","score",guoCourse.score + " ");
   guoScore.append(guoMake("span","","★★★★★"));
-  guoRatings.append(guoScore,guoMake("p","review_filter","全部评价 ﹀"));
+  const guoReviewFilter = guoMake("p", "review_filter", "全部评价");
+  guoReviewFilter.append(guoFontIcon("down"));
+  guoRatings.append(guoScore, guoReviewFilter);
   guoCourse.reviews.forEach((guoText, guoIndex) => {
     const guoRow = guoMake("article","review_row");
     const guoBody = guoMake("div","review_body");
     const guoAuthor = guoMake("header","",guoReaders[guoIndex]);
-    guoAuthor.append(guoMake("time","",["04-26","07-03","11-23","01-03"][guoIndex]),guoMake("small","likes",String([170,6,6,5][guoIndex])));
+    const guoLikes = guoMake("small", "likes", String([170,6,6,5][guoIndex]));
+    guoLikes.prepend(guoFontIcon("like"));
+    guoAuthor.append(guoMake("time","",["04-26","07-03","11-23","01-03"][guoIndex]), guoLikes);
     const guoMeta = guoMake("small","review_meta","★★★★★");
     guoMeta.append(guoMake("span","","第" + [7,10,9,7][guoIndex] + "次开课"));
     guoBody.append(guoAuthor,guoMeta,guoMake("p","",guoText));

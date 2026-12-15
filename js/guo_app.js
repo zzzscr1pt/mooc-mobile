@@ -12,6 +12,13 @@ function guoMake(guoTag, guoClass, guoText) {
   return guoElement;
 }
 
+function guoFontIcon(guoName) {
+  const guoIcon = guoMake("i", "icon");
+  guoIcon.classList.add("guo_icon_" + guoName);
+  guoIcon.setAttribute("aria-hidden", "true");
+  return guoIcon;
+}
+
 function guoCourseRow(guoCourse) {
   const guoLink = guoMake("a", "row");
   guoLink.href = "detail.html?id=" + guoCourse.id;
@@ -22,7 +29,9 @@ function guoCourseRow(guoCourse) {
   guoCover.append(guoImage, guoMake("b", "", guoCourse.title), guoMake("small", "", guoCourse.id === 1 ? "智慧课程" : "认证学习"));
   const guoInfo = guoMake("div", "list_text");
   const guoFoot = guoMake("div", "row_foot");
-  guoFoot.append(guoMake("em", "", "◷ 进行至第" + guoCourse.week + "周"), guoMake("span", "", guoCourse.learners + "人参加"));
+  const guoProgress = guoMake("em", "", "进行至第" + guoCourse.week + "周");
+  guoProgress.prepend(guoFontIcon("clock"));
+  guoFoot.append(guoProgress, guoMake("span", "", guoCourse.learners + "人参加"));
   guoInfo.append(guoMake("h3", "", guoCourse.title), guoMake("small", "", guoCourse.school), guoFoot);
   guoLink.append(guoCover, guoInfo);
   return guoLink;
@@ -39,7 +48,8 @@ function guoHome(guoCourses) {
     if (guoName === (guoIsComputing ? "计算机" : "推荐")) guoButton.setAttribute("aria-current", "true");
     guoChannelBar.append(guoButton);
   }
-  const guoMenu = guoMake("button", "", "≡");
+  const guoMenu = guoMake("button");
+  guoMenu.append(guoFontIcon("menu"));
   guoMenu.setAttribute("aria-label", guoIsComputing ? "返回推荐频道" : "频道菜单");
   if (guoIsComputing) guoMenu.onclick = () => { location.hash = "recommend"; };
   guoChannelBar.append(guoMenu);
