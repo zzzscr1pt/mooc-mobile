@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "慕课 · 阶段四管理接口（只读）",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "填写 projectUrl、publishableKey。授权账号的 access_token 仅设在本机环境变量 userToken，勿分享或保存到集合。"
+  },
+  "variable": [
+    {
+      "key": "projectUrl",
+      "value": ""
+    },
+    {
+      "key": "publishableKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "未登录拦截",
+      "request": {
+        "method": "POST",
+        "url": "{{projectUrl}}/rest/v1/rpc/guo_admin_stats",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"业务码\", () => pm.expect(pm.response.json().code).to.eql(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "统计图表",
+      "request": {
+        "method": "POST",
+        "url": "{{projectUrl}}/rest/v1/rpc/guo_admin_stats",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"业务码\", () => pm.expect(pm.response.json().code).to.eql(0));",
+              "pm.test(\"各分类合计等于课程总数\", () => { const guoData=pm.response.json().data; pm.expect(guoData.distribution.reduce((guoSum,guoItem)=>guoSum+guoItem.courses,0)).to.eql(guoData.courses); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "课程搜索",
+      "request": {
+        "method": "POST",
+        "url": "{{projectUrl}}/rest/v1/rpc/guo_admin_list",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guo_entity\": \"course\",\n  \"guo_kw\": \"计算机\",\n  \"guo_size\": 5,\n  \"guo_page\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"业务码\", () => pm.expect(pm.response.json().code).to.eql(0));",
+              "pm.test(\"列表\", () => pm.expect(pm.response.json().data.list).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "分类分页",
+      "request": {
+        "method": "POST",
+        "url": "{{projectUrl}}/rest/v1/rpc/guo_admin_list",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guo_entity\": \"category\",\n  \"guo_size\": 2,\n  \"guo_page\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"业务码\", () => pm.expect(pm.response.json().code).to.eql(0));",
+              "pm.test(\"列表\", () => pm.expect(pm.response.json().data.list).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "章节列表",
+      "request": {
+        "method": "POST",
+        "url": "{{projectUrl}}/rest/v1/rpc/guo_admin_list",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "apikey",
+            "value": "{{publishableKey}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guo_entity\": \"chapter\",\n  \"guo_size\": 5,\n  \"guo_page\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"业务码\", () => pm.expect(pm.response.json().code).to.eql(0));",
+              "pm.test(\"列表\", () => pm.expect(pm.response.json().data.list).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

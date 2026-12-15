@@ -1,0 +1,30 @@
+<!-- 郭金瑞 | 24001011125 | 2026-12-15 -->
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仪表盘 · 慕课管理</title>
+<link rel="stylesheet" href="../css/guojinrui.css">
+<script defer src="../js/guo_config.js"></script><script defer src="../js/vendor/supabase.js"></script>
+<script defer src="../js/guo_auth.js"></script><script defer src="../js/vendor/echarts.min.js"></script><script defer src="../js/guo_chart.js"></script>
+<script defer src="../js/guo_admin.js"></script></head>
+<body class="guo_console" data-entity="stats">
+<section id="guo_gate" role="status"><p>正在验证管理员身份…</p><a href="../profile.html">返回我的</a>　<a href="../login.html?next=index">切换账号</a></section>
+<div id="guo_workspace" hidden>
+<aside class="guo_sidebar">
+  <div class="guo_brand"><b>慕</b>慕课管理</div>
+  <nav aria-label="后台导航"><a href="index.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>仪表盘</span></a><a href="courses.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"/></svg><span>课程管理</span></a><a href="categories.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3z M3 10h18"/></svg><span>分类管理</span></a><a href="chapters.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg><span>章节管理</span></a></nav>
+  <a href="../index.html" class="guo_back_site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6 M4 12h16"/></svg>返回前台</a>
+</aside>
+<div class="guo_desk">
+<header class="guo_console_header"><span>内容管理中心</span><div><b id="guo_admin_name"></b><button id="guo_exit">退出登录</button></div></header>
+<main>
+  <header class="guo_toolbar"><h1>仪表盘</h1><button class="guo_outline_btn" id="guo_refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 3m0-6v6h-6 M20 12a8 8 0 0 1-14 5l-2-3m0 6v-6h6"/></svg>刷新数据</button></header>
+  <p id="guo_notice" role="status"></p>
+  <section class="guo_metrics" aria-label="内容统计"><a href="courses.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"/></svg><div>课程总数<strong id="guo_total_courses">—</strong></div></a><a href="categories.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3z M3 10h18"/></svg><div>分类总数<strong id="guo_total_categories">—</strong></div></a><a href="chapters.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg><div>章节总数<strong id="guo_total_chapters">—</strong></div></a></section>
+  <section class="guo_panel guo_chart_panel">
+    <div class="guo_chart_head"><h2>各分类课程数量</h2><small id="guo_updated"></small></div>
+    <div id="guo_chart" role="img" aria-label="课程数量统计"></div>
+    <p id="guo_chart_note"></p>
+  </section>
+</main>
+</div></div></body></html>

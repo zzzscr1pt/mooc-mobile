@@ -1,88 +1,6 @@
 // 姓名：郭金瑞 | 学号：24001011125 | 日期：2026-12-10
 "use strict";
 
-function guoAccount() {
-  return sessionStorage.getItem("guo_demo_session");
-}
-
-function guoAfterLogin() {
-  const guoParams = new URLSearchParams(location.search);
-  const guoCourse = guoParams.get("course");
-  if (guoCourse && /^[1-9][0-9]*$/.test(guoCourse)) return "detail.html?id=" + guoCourse;
-  return guoParams.get("next") === "learning" ? "learning.html" : "profile.html";
-}
-
-function guoLoginAs(guoNumber) {
-  sessionStorage.setItem("guo_demo_session", guoNumber);
-  location.replace(guoAfterLogin());
-}
-
-async function guoPasswordHash(guoPassword, guoSalt) {
-  const guoKey = await crypto.subtle.importKey(
-    "raw", new TextEncoder().encode(guoPassword), "PBKDF2", false, ["deriveBits"]
-  );
-  const guoBits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: Uint8Array.from(guoSalt), iterations: 600000, hash: "SHA-256" },
-    guoKey, 256
-  );
-  return Array.from(new Uint8Array(guoBits), (guoByte) => guoByte.toString(16).padStart(2, "0")).join("");
-}
-
-function guoAccountsPage() {
-  const guoNumber = guoById("number");
-  const guoPassword = guoById("password");
-  const guoStatus = guoById("form_status");
-  const guoRegister = guoPage === "register";
-  const guoForm = guoById(guoRegister ? "register_form" : "login_form");
-  let guoChallenge;
-  if (guoRegister) {
-    document.querySelector(".guo_subhead a").href = "login.html" + location.search;
-    guoById("get_code").onclick = () => {
-      if (!guoNumber.reportValidity()) return;
-      const guoRandom = crypto.getRandomValues(new Uint32Array(1))[0];
-      guoChallenge = { number: guoNumber.value, code: String(100000 + guoRandom % 900000) };
-      guoById("code_hint").textContent = "本页验证码 " + guoChallenge.code;
-    };
-  } else {
-    guoById("register_link").href += location.search;
-    guoById("demo_login").onclick = () => guoLoginAs("guest");
-  }
-
-  guoForm.onsubmit = async (guoEvent) => {
-    guoEvent.preventDefault();
-    const guoId = guoNumber.value;
-    const guoKey = "guo_demo_user_" + guoId;
-    const guoButton = guoEvent.submitter || guoForm.querySelector(".guo_solid");
-    guoButton.disabled = true;
-    try {
-      if (guoRegister) {
-        if (!guoChallenge || guoChallenge.number !== guoId || guoChallenge.code !== guoById("code").value) {
-          guoStatus.textContent = "请获取并填写当前号码的验证码。";
-          return;
-        }
-        const guoSalt = Array.from(crypto.getRandomValues(new Uint8Array(16)));
-        const guoHash = await guoPasswordHash(guoPassword.value, guoSalt);
-        if (localStorage.getItem(guoKey)) {
-          guoStatus.textContent = "这个号码已经注册，请登录。";
-          return;
-        }
-        localStorage.setItem(guoKey, JSON.stringify({ salt: guoSalt, hash: guoHash }));
-      } else {
-        const guoStored = JSON.parse(localStorage.getItem(guoKey));
-        if (!guoStored || await guoPasswordHash(guoPassword.value, guoStored.salt) !== guoStored.hash) {
-          guoStatus.textContent = "号码或密码有误。";
-          return;
-        }
-      }
-      guoLoginAs(guoId);
-    } catch {
-      guoStatus.textContent = "账号保存或验证失败，请通过 localhost 的 Live Server 打开，并允许本地存储。";
-    } finally {
-      guoButton.disabled = false;
-    }
-  };
-}
-
 function guoEnrollmentKey(guoUser, guoId) {
   return "guo_enrolled_" + guoUser + "_" + guoId;
 }
@@ -105,12 +23,19 @@ function guoEnableEnrollment(guoId) {
 function guoProfile() {
   const guoUser = guoAccount();
   if (!guoUser) return;
-  guoById("my_name").textContent = guoUser === "guest" ? "Gjr1125" : "学员 " + guoUser.slice(-4);
+  guoById("my_name").textContent = guoIdentity.user_metadata?.username || guoIdentity.email;
   guoById("my_login").hidden = true;
+  const guoCopy = guoById("copy_uid");
+  guoCopy.hidden = false;
+  guoCopy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(guoUser);
+      guoCopy.lastElementChild.textContent = "已复制";
+    } catch { window.prompt("复制账号 UID", guoUser); }
+  };
   guoById("logout").hidden = false;
-  guoById("logout").onclick = () => {
-    sessionStorage.removeItem("guo_demo_session");
-    location.replace("profile.html");
+  guoById("logout").onclick = async () => {
+    try { await guoSignOut(); } finally { location.replace("profile.html"); }
   };
 }
 
@@ -163,7 +88,6 @@ function guoSearch(guoCourses) {
 }
 
 function guoExtraPage(guoCourses) {
-  if (guoPage === "login" || guoPage === "register") guoAccountsPage();
   if (guoPage === "profile") guoProfile();
   if (guoPage === "learning") guoLearning(guoCourses);
   if (guoPage === "search") guoSearch(guoCourses);

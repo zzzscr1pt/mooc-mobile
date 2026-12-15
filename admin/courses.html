@@ -1,0 +1,44 @@
+<!-- 郭金瑞 | 24001011125 | 2026-12-15 -->
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程管理 · 慕课管理</title>
+<link rel="stylesheet" href="../css/guojinrui.css">
+<script defer src="../js/guo_config.js"></script><script defer src="../js/vendor/supabase.js"></script>
+<script defer src="../js/guo_auth.js"></script>
+<script defer src="../js/guo_admin.js"></script></head>
+<body class="guo_console" data-entity="course">
+<section id="guo_gate" role="status"><p>正在验证管理员身份…</p><a href="../profile.html">返回我的</a>　<a href="../login.html?next=courses">切换账号</a></section>
+<div id="guo_workspace" hidden>
+<aside class="guo_sidebar">
+  <div class="guo_brand"><b>慕</b>慕课管理</div>
+  <nav aria-label="后台导航"><a href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>仪表盘</span></a><a href="courses.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0z M12 6v14"/></svg><span>课程管理</span></a><a href="categories.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3z M3 10h18"/></svg><span>分类管理</span></a><a href="chapters.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg><span>章节管理</span></a></nav>
+  <a href="../index.html" class="guo_back_site"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6 M4 12h16"/></svg>返回前台</a>
+</aside>
+<div class="guo_desk">
+<header class="guo_console_header"><span>内容管理中心</span><div><b id="guo_admin_name"></b><button id="guo_exit">退出登录</button></div></header>
+<main>
+  <header class="guo_toolbar"><h1>课程管理</h1><button class="guo_confirm" id="guo_add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新增课程</button></header>
+  <p id="guo_notice" role="status"></p>
+  <section class="guo_panel">
+    <form id="guo_lookup" role="search">
+      <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0a7 7 0 0 1 14 0M15 15l6 6"/></svg><input type="search" id="guo_kw" maxlength="160" aria-label="搜索关键词" placeholder="课程名、学校或分类"></label>
+      <button class="guo_confirm">搜索</button><button type="button" id="guo_reset">重置</button>
+    </form>
+    <div class="guo_table_wrap"><table><thead><tr id="guo_columns"></tr></thead><tbody id="guo_rows"></tbody></table></div>
+    <p id="guo_empty" hidden>没有匹配的记录</p>
+    <footer class="guo_pager">
+      <span id="guo_count"></span>
+      <select id="guo_size" aria-label="每页数量"><option value="2">2 条 / 页</option><option value="5" selected>5 条 / 页</option><option value="10">10 条 / 页</option></select>
+      <button id="guo_prev">上一页</button><span id="guo_page"></span><button id="guo_next">下一页</button>
+    </footer>
+  </section>
+  <dialog id="guo_editor" aria-labelledby="guo_modal_title">
+    <form id="guo_edit"><div class="guo_chart_head"><h2 id="guo_modal_title"></h2>
+      <button type="button" id="guo_close" aria-label="关闭">×</button></div>
+      <div id="guo_fields"></div><p id="guo_modal_msg" role="alert"></p>
+      <footer><button class="guo_outline_btn" type="button" id="guo_cancel">取消</button><button class="guo_confirm" id="guo_save">保存</button></footer>
+    </form>
+  </dialog>
+</main>
+</div></div></body></html>

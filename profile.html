@@ -1,7 +1,7 @@
 <!-- 姓名：郭金瑞 | 学号：24001011125 | 日期：2026-12-10 -->
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>我的 · 中国大学MOOC</title><link rel="stylesheet" href="css/guojinrui.css"><script src="js/guo_front.js" defer></script><script src="js/guo_app.js" defer></script></head>
+<title>我的 · 中国大学MOOC</title><link rel="stylesheet" href="css/guojinrui.css"><script src="js/guo_config.js" defer></script><script src="js/vendor/supabase.js" defer></script><script src="js/guo_auth.js" defer></script><script src="js/guo_front.js" defer></script><script src="js/guo_app.js" defer></script></head>
 <body data-page="profile"><div class="guo_app">
 
 <div class="guo_my">
@@ -10,6 +10,8 @@
   <div class="guo_stats"><span><b>0</b>讨论</span><span><b>0</b>关注</span><span><b>0</b>证书</span></div>
   <div class="guo_member">期末考试会员</div>
   <div class="guo_my_menu">
+    <a href="admin/index.html">管理后台<span>›</span></a>
+    <button id="guo_copy_uid" hidden>复制我的 UID<span>复制</span></button>
     <a href="learning.html">我的学习　<span>›</span></a>
     <button data-planned="我的订单">我的订单<span>›</span></button>
     <button data-planned="我的优惠券">我的优惠券<span>›</span></button>

@@ -1117,40 +1117,8 @@ body.guo_computing .guo_banner p {
 }
 .guo_subhead h1 { position: absolute; left: 50%; transform: translateX(-50%); font-size: 18px; }
 .guo_subhead a:first-child { display:inline-flex; align-items:center; min-height:26px; }
-.guo_auth, .guo_register, .guo_discover { padding: 18px 20px; }
-.guo_auth { text-align: center; }
-.guo_auth_logo { width: 72px; height: 72px; object-fit: cover; border-radius: 18px; margin: 60px auto 24px; }
-.guo_auth h2 { font-size: 23px; }
-.guo_local_note, #guo_code_hint, #guo_form_status { margin: 12px 0 20px; font-size: 14px; color: #586c63; }
-.guo_solid, .guo_other_login summary {
-  display: block;
-  width: 100%;
-  border-radius: 24px;
-  padding: 12px;
-  text-align: center;
-  font-size: 16px;
-  cursor: pointer;
-}
-.guo_solid { background: #1aaf73; color: white; margin: 22px 0 12px; }
-.guo_other_login summary { border: 1px solid #ddd; list-style: none; }
-.guo_auth form, .guo_register form { text-align: left; }
-.guo_auth label, .guo_register label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 54px;
-  border-bottom: 1px solid #f0f0f0;
-  font-size: 15px;
-}
-.guo_auth input, .guo_register input:not([type=checkbox]) {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  padding: 8px 4px;
-}
-.guo_register .guo_agree { font-size: 13px; color: #666; border: 0; }
-#guo_get_code { color: #167a52; font-size: 13px; }
-.guo_register #guo_code_hint:empty, #guo_form_status:empty { display: none; }
+.guo_discover {padding:18px 20px}
+#guo_form_status:empty {display:none}
 .guo_my, .guo_study { min-height: 100dvh; padding: 20px 14px 98px; background: #f7f7f7; }
 .guo_my { background: linear-gradient(#d4f0f1, #edfff4 170px, #f7f7f7 345px); }
 .guo_my_header { display: flex; align-items: center; gap: 14px; padding: 24px 8px; }
@@ -1245,7 +1213,7 @@ body.guo_computing .guo_banner p {
 .guo_computing .guo_home_section:has(#guo_home_courses) {margin:10px 12px; padding:15px 12px; border-radius:10px; background:white; box-shadow:0 0 0 10px #f6f6f6}
 
 /* 第三阶段：状态与导航动效 */
-.guo_auth_status {padding:0 20px; text-align:center}
+
 .guo_list_end {background:#f7f7f7; padding:0 16px 22px; text-align:center; color:#666; font-size:13px}
 .guo_discover_footer>a {display:none; color:#13754e; margin:14px 0}
 .guo_discover:has(#guo_results:not([hidden])) .guo_discover_footer>section {display:none}
@@ -1261,4 +1229,137 @@ body.guo_computing .guo_banner p {
 @keyframes guo_filter_reveal {
   from {opacity:0; transform:translateY(-8px)}
   to {opacity:1; transform:translateY(0)}
+}
+
+/* 阶段四 · 登录与注册 */
+.guo_auth_shell {background:linear-gradient(154deg,#ecfcf6,white 340px);min-height:100dvh}
+.guo_access {padding:24px 27px 0;color:#142d31}
+.guo_welcome {display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.guo_welcome img {width:85px;height:85px;object-fit:contain}
+.guo_welcome h2 {font-size:26px;letter-spacing:1px;margin-top:5px}
+.guo_welcome small,.guo_pass button,.guo_auth_shell .guo_subhead a:last-child {color:#008565;font-weight:600}
+#guo_auth_form label,#guo_fields label {display:block;min-width:0;font-size:14px;font-weight:500}
+#guo_auth_form label {margin-top:15px}
+.guo_access input,.guo_console :is(input,textarea,select) {
+  display:block;font:inherit;font-size:14px;color:#1b363e;background:white;
+  width:100%;height:44px;margin-top:7px;border:1px solid #d9e4e5;padding:0 12px;border-radius:9px;
+}
+.guo_access input:focus,.guo_console :is(input,textarea,select):focus {outline:3px solid #0bb4831c;border-color:#079773}
+.guo_pass {position:relative}
+.guo_pass input {padding-right:60px}
+.guo_pass button {position:absolute;right:12px;bottom:0;height:44px;font-size:13px}
+.guo_challenge {display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end}
+#guo_change canvas {display:block;width:100%;height:44px;border-radius:9px}
+.guo_challenge+small {display:block;color:#63777a;margin:9px 0 18px;font-size:12px}
+.guo_confirm,.guo_outline_btn {display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:0 17px;height:40px;font-size:14px;font-weight:600;white-space:nowrap}
+.guo_confirm {background:#008466;color:white}
+.guo_confirm:hover {background:#006850}
+.guo_access .guo_confirm {width:100%;height:46px;font-size:16px}
+.guo_outline_btn {border:1px solid #dce4e6;background:white}
+.guo_access_foot {text-align:center;padding:21px 0 32px;color:#587275;font-size:14px}
+#guo_auth_form+#guo_form_status {color:#ac422e;font-size:14px;margin-top:14px;overflow-wrap:anywhere}
+#guo_auth_form[hidden]+#guo_form_status {color:#087655}
+#guo_my_name {overflow-wrap:anywhere}
+
+/* 阶段四 · 管理中心 */
+.guo_console {min-height:100dvh;--guo_ink:#152e38;--guo_muted:#60737e;--guo_line:#e5ecee;background:#f4f7f8;color:var(--guo_ink);font-size:14px}
+.guo_console button:disabled,.guo_access button:disabled {opacity:.48;cursor:not-allowed}
+#guo_gate {max-width:460px;margin:18vh auto;padding:36px;background:white;text-align:center;border-radius:16px;line-height:1.8}
+#guo_gate p {margin-bottom:16px}
+#guo_gate a,.guo_console table button,#guo_reset {color:#007c60;font-weight:600}
+.guo_sidebar {position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;width:216px;background:#0e302f;color:white;padding:0 16px}
+.guo_brand,.guo_sidebar a,.guo_toolbar,.guo_console_header,.guo_console_header div,.guo_metrics a,.guo_chart_head,.guo_pager,#guo_lookup,#guo_editor footer,.guo_console td a {
+  display:flex;align-items:center;gap:12px
+}
+.guo_brand {padding:26px 10px 38px;font-size:20px;font-weight:700;letter-spacing:1px}
+.guo_brand b {display:grid;place-items:center;font-size:21px;color:#083f35;background:#67e3b1;width:38px;height:38px;border-radius:12px 12px 12px 3px}
+.guo_sidebar a {padding:14px 18px;border-radius:9px;color:#c6dbdb;margin-bottom:7px;font-size:15px}
+.guo_sidebar a:hover {background:#1b4946}
+.guo_sidebar a[aria-current] {color:white;background:#02765f;font-weight:600}
+.guo_sidebar .guo_back_site {margin:auto 0 20px}
+.guo_desk {margin-left:216px}
+.guo_console_header,.guo_toolbar,.guo_chart_head {justify-content:space-between}
+.guo_console_header {height:70px;padding:0 4%;color:var(--guo_muted);background:white;border-bottom:1px solid var(--guo_line)}
+.guo_console_header b {color:var(--guo_ink);font-weight:600}
+.guo_console_header b::before {content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#17b98f;margin-right:8px}
+#guo_exit {border-left:1px solid #dce4e6;padding-left:15px}
+.guo_desk main {max-width:1300px;margin:auto;padding:32px 4%}
+.guo_toolbar {margin-bottom:24px}
+.guo_toolbar h1 {font-size:26px;letter-spacing:.5px}
+.guo_console h2 {font-size:18px}
+.guo_metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.guo_panel,.guo_metrics a {background:white;border:1px solid var(--guo_line);box-shadow:0 4px 12px #17443504;border-radius:16px;overflow:hidden}
+.guo_metrics a {padding:24px;gap:18px;color:var(--guo_muted)}
+.guo_metrics a:hover {border-color:#8bcdbb}
+.guo_metrics svg {color:#007f61;background:#dffaef;width:52px;height:52px;padding:13px;border-radius:14px}
+.guo_metrics a:nth-child(2) svg {color:#3874cb;background:#e9f2ff}
+.guo_metrics a:nth-child(3) svg {color:#bc6816;background:#fff3df}
+.guo_metrics strong {display:block;color:var(--guo_ink);margin-top:5px;font:700 32px/1.2 Arial,sans-serif}
+.guo_chart_panel {padding:24px 28px}
+.guo_chart_head small,#guo_chart_note,.guo_pager {color:var(--guo_muted);font-size:13px}
+#guo_chart {margin:15px 0}
+#guo_chart_note {border-top:1px solid var(--guo_line);padding-top:18px}
+#guo_notice:not(:empty) {padding:12px 16px;border-radius:8px;margin-bottom:14px;background:#daf9ed;color:#00674d}
+#guo_notice.guo_bad:not(:empty) {background:#fff0ef;color:#aa302d}
+#guo_lookup {padding:20px 24px}
+#guo_lookup label {position:relative;flex:1;max-width:340px;min-width:0}
+#guo_lookup svg {position:absolute;top:10px;left:10px;color:#647982}
+#guo_lookup input {margin:0;height:40px;padding-left:38px}
+#guo_reset {padding:6px}
+.guo_table_wrap {overflow:auto}
+.guo_console table {width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.guo_console th,.guo_console td {padding:14px;border-bottom:1px solid var(--guo_line);max-width:300px;white-space:normal;overflow-wrap:anywhere}
+.guo_console th {background:#f7fafb;color:var(--guo_muted);font-size:13px;font-weight:500;white-space:nowrap}
+.guo_console :is(th,td):first-child {padding-left:24px;color:var(--guo_muted);width:74px}
+.guo_console :is(th,td):last-child {text-align:right;white-space:nowrap;padding-right:24px}
+.guo_console td:nth-child(2) {min-width:166px;font-weight:600}
+.guo_console tr:hover {background:#fbfefd}
+.guo_console td img {width:60px;height:38px;border-radius:6px;object-fit:cover}
+.guo_console td a:hover {color:#007e65}
+.guo_console table button {font-weight:500;padding:6px 2px}
+.guo_console table button+button {color:#c34342;margin-left:15px}
+.guo_pager {justify-content:flex-end;padding:18px 24px;flex-wrap:wrap}
+.guo_pager span:first-child {margin-right:auto}
+.guo_pager button,.guo_pager #guo_size {padding:0 10px;border:1px solid #dfe6ea;border-radius:7px;width:auto;height:32px;margin:0;font-size:13px}
+#guo_empty {padding:60px;text-align:center;color:var(--guo_muted)}
+#guo_editor {padding:24px;color:var(--guo_ink);border:0;border-radius:18px;width:min(540px,94vw);max-height:90dvh}
+#guo_editor::backdrop {background:#08242170}
+#guo_close {width:32px;height:32px;border-radius:50%;background:#f5f7f9;font-size:24px;color:var(--guo_muted)}
+#guo_fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0}
+#guo_fields :is(label:last-child,p) {grid-column:1/-1;overflow-wrap:anywhere}
+#guo_fields p {line-height:1.8}
+#guo_fields textarea {height:86px;padding:10px;resize:vertical}
+#guo_editor footer {justify-content:flex-end;margin-top:16px}
+#guo_modal_msg {color:#b92b36}
+.guo_confirm.guo_danger {background:#c33f3f}
+@media(max-width:950px){
+ .guo_sidebar {position:static;width:auto;padding:10px 14px}
+ .guo_brand {padding:0 0 12px 4px;font-size:17px}
+ .guo_brand b {width:30px;height:30px;font-size:17px}
+ .guo_sidebar nav {display:flex}
+ .guo_sidebar nav a {flex:1;justify-content:center;margin:0;padding:10px 0;font-size:14px}
+ .guo_sidebar .guo_back_site {position:absolute;right:10px;top:4px;margin:0;font-size:13px}
+ .guo_desk {margin:0}
+ .guo_metrics a {padding:18px 12px}
+ .guo_console_header {height:48px}
+ .guo_console table {min-width:620px}
+ .guo_console[data-entity=course] table {min-width:850px}
+}
+@media(max-width:630px){
+ .guo_sidebar nav svg {display:none}
+ .guo_metrics {gap:7px;margin-bottom:12px}
+ .guo_metrics a {flex-direction:column;align-items:flex-start;gap:10px;font-size:12px}
+ .guo_metrics strong {font-size:23px}
+ .guo_metrics a svg {width:32px;height:32px;padding:6px;border-radius:9px}
+ .guo_console_header span {display:none}
+ .guo_console_header {justify-content:flex-end}
+ .guo_desk main {padding:18px 12px}
+ .guo_toolbar {margin-bottom:15px}
+ .guo_toolbar h1 {font-size:21px}
+ .guo_chart_panel {padding:16px 12px}
+ .guo_chart_head {flex-wrap:wrap}
+ #guo_lookup,.guo_pager {padding:14px 10px;gap:7px}
+ .guo_pager span:first-child {width:100%}
+ #guo_fields {grid-template-columns:1fr}
+ #guo_editor {padding:18px}
 }

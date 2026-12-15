@@ -151,17 +151,18 @@ function guoDetail(guoCourses) {
   const guoFirst = guoCourse.id === 1;
   document.title = guoCourse.title + " · 中国大学MOOC";
   const guoFields = {
-    cover_title: guoFirst ? "大学计算机\n——面向人工智能通识教育" : guoCourse.title,
+    cover_title: guoFirst && guoCourse.title === "大学计算机" ? "大学计算机\n——面向人工智能通识教育" : guoCourse.title,
     cover_school: guoCourse.school, course_name: guoCourse.title,
     teacher: guoCourse.school + (guoFirst ? " 陈宇峰等" : ""),
     count: guoCourse.learners + "人参加", term_number: guoFirst ? "第23次开课" : "本期开课",
     dates: guoFirst ? "2026–09–21 至 2027–01–10" : "本学期课程",
     progress: "进行至第" + guoCourse.week + "周" + (guoFirst ? "，共16周" : ""),
-    description: guoCourse.summary, goal: "理解" + guoCourse.chapters.slice(0,2).join("、") + "等核心内容，并能在学习任务中应用。",
+    description: guoCourse.summary, goal: !guoCourse.chapters.length ? "课程大纲待发布" : "理解" + guoCourse.chapters.slice(0,2).join("、") + "等核心内容，并能在学习任务中应用。",
     review_tab: "评价(" + guoCourse.ratingCount + ")"
   };
   for (const [guoKey,guoValue] of Object.entries(guoFields)) guoById(guoKey).textContent = guoValue;
   guoById("detail_cover").style.backgroundImage = "url(images/" + guoCourse.cover + ")";
+  if (!guoCourse.chapters.length) guoById("chapters").textContent = "暂无章节";
   guoCourse.chapters.forEach((guoTitle,guoIndex) => {
     const guoChapter = guoMake("details");
     guoChapter.open = guoIndex === 0;
@@ -217,7 +218,8 @@ function guoDetail(guoCourses) {
 
 async function guoStart() {
   try {
-    if (["login", "register", "profile"].includes(guoPage)) {
+    if (["profile", "learning", "detail"].includes(guoPage)) await guoRestore();
+    if (guoPage === "profile") {
       guoExtraPage([]);
       return;
     }

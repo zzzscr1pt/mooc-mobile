@@ -67,6 +67,7 @@ function guoHomeFeed(guoCourses) {
 }
 
 function guoCourseReviews(guoCourse) {
+  if (!guoCourse.reviews.length) guoById("ratings").textContent = "暂无评价";
   const guoTopic = guoCourse.chapters[0] || guoCourse.title;
   const guoQuestions = guoById("questions");
   guoQuestions.append(guoMake("p","","Q1：学习这门课程需要哪些基础？"),
